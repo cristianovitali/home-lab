@@ -18,7 +18,7 @@ The design combines:
 - A separate utility virtualization host for infrastructure services.
 - Multiple **TrueNAS / ZFS** systems for datasets, NAS protocols, snapshots, and selective replication.
 - A **Synology** system providing selected shared-storage functions through iSCSI.
-- **Proxmox Backup Server (PBS)** as the principal backup management platform.
+- **Proxmox Backup Server (PBS)** as the principal backup management platform, including Windows endpoint protection using the independent [Salvanza](https://github.com/Salvanza/salvanza_client) community client.
 - An **OpenWrt** virtualized gateway and private VPN connectivity to external VPS ingress points.
 - **Zabbix**, security controls, and service-specific HTTP checks for observability.
 
@@ -162,12 +162,15 @@ flowchart LR
   W[VMs / containers] -->|Scheduled backups| B[PBS]
   H[External Linux hosts] -->|Scripted configuration and data acquisition<br/>over private connectivity| B
   DB[Stateful applications] -->|DB-aware acquisition / snapshots| B
+  PC[Windows PCs and laptops] -->|Salvanza machine image backups| B
   B --> T[(NAS-backed backup target)]
   T -.->|Selected ZFS replication| R[(Secondary storage system)]
   B -->|Restore exercise| TEST[Isolated recovery test]
 ```
 
 These arrows describe the intended data-protection roles; they do not assert that every source or recovery test has been completed.
+
+**Windows endpoints:** the [Salvanza for Proxmox Backup Server](https://github.com/Salvanza/salvanza_client) independent open-source client bridges personal Windows machines to PBS. The first Windows disk-image backup passed integrity verification and was restored into an isolated Proxmox VM, where the operating system booted and login succeeded; a subsequent laptop installation has a selective machine Backup Set excluding its separate data partition. The new laptop job and physical bare-metal restore have **not** been independently validated. [Read the sanitized endpoint backup case study](windows-endpoint-backup-salvanza.md). This Home Lab is a user of, not a maintainer or author of, Salvanza.
 
 ### 5.3 Recovery validation
 
@@ -246,6 +249,7 @@ Planned runbooks cover cluster/node restart, NAS storage disconnect and remount,
 | Ceph-backed storage for selected workloads | In use; detailed telemetry and recovery evidence being expanded |
 | TrueNAS/ZFS/NFS and selected Synology iSCSI use | In use; dependency and failure handling documented at high level |
 | PBS VM/CT and selected Linux host backup workflows | In use; source coverage and scheduling continue to be reviewed |
+| Windows desktop/laptop backups to PBS via Salvanza | One Windows desktop image restored and booted in a test VM; laptop selective Backup Set configured, latest job unverified; physical bare-metal untested |
 | ZFS replication / secondary backup protection | Selective implementation and validation in progress |
 | Full isolated restore exercises, recorded RTO/RPO | Pending documented verification |
 | Zabbix reachability and application checks | ICMP and six application scenarios configured; Ceph 11/11 items verified; end-to-end notification evidence pending |
