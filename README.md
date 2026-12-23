@@ -45,6 +45,8 @@ This is a living operational environment. The architecture document distinguishe
 
 ## Public documentation and reusable automation
 
+- [HomeLab Script Sync](https://github.com/cristianovitali/homelab-script-sync) — MIT-licensed centralized NFS script distribution, deployed across eight hosts with native and container scheduling; public variant validation pending.
+
 - [Windows PC/laptop protection with Salvanza — configuration, tested VM restore and credits](docs/windows-endpoint-backup-salvanza.md)
 - [Project roadmap and priorities](docs/roadmap.md)
 - [Monitoring coverage and alerting approach](docs/monitoring-and-alerting.md)
