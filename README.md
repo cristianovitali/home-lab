@@ -45,7 +45,7 @@ This is a living operational environment. The architecture document distinguishe
 
 ## Public documentation and reusable automation
 
-- [HomeLab Script Sync](https://github.com/cristianovitali/homelab-script-sync) — MIT-licensed centralized NFS script distribution, deployed across eight hosts with native and container scheduling; public variant validation pending.
+- [HomeLab Script Sync](https://github.com/cristianovitali/homelab-script-sync) — MIT-licensed centralized NFS script distribution, deployed across eight hosts with native and container scheduling; public variant smoke-tested; v1.0.2 container published and pull verified.
 
 - [Windows PC/laptop protection with Salvanza — configuration, tested VM restore and credits](docs/windows-endpoint-backup-salvanza.md)
 - [Project roadmap and priorities](docs/roadmap.md)
@@ -61,6 +61,10 @@ This is a living operational environment. The architecture document distinguishe
 - [Runbook: Persistent operator-managed IP denylist](docs/runbooks/manual-nftables-bans.md) — independent nftables set beside Docker and CrowdSec, with boot-loading and manual add/remove procedures — failure analysis, recovery and retry unit with explicit validation limits
 - [Ansible reference playbooks](automation/ansible/README.md) — six reviewed examples, sample inventory and reboot diagnostic task
 - [Sanitized Python operational scripts](automation/scripts/README.md) — systemd failure and reboot-required reports
+
+## Storage availability pilot — December 2026
+
+An experimental event-driven storage readiness framework is being evaluated in the lab. Provider-side availability notifications trigger selective, non-destructive connection recovery on consumers. NFS recovery has been tested on Linux and Proxmox; iSCSI recovery from a missing session and workload startup integration remain pending. The pilot does not control running workloads or replace native HA. Source publication and licensing are under review.
 
 ## Documentation roadmap
 
