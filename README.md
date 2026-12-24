@@ -45,7 +45,7 @@ This is a living operational environment. The architecture document distinguishe
 
 ## Public documentation and reusable automation
 
-- [HomeLab Script Sync](https://github.com/cristianovitali/homelab-script-sync) — MIT-licensed centralized NFS script distribution, deployed across eight hosts with native and container scheduling; public variant smoke-tested; v1.0.2 container published and pull verified.
+- [HomeLab Script Sync](https://github.com/cristianovitali/homelab-script-sync) — MIT-licensed centralized NFS script distribution, deployed across eight hosts with native and container scheduling; public variant smoke-tested; v1.0.2 container published and pull verified; unattended distribution of a real script update validated on four consumers.
 
 - [Windows PC/laptop protection with Salvanza — configuration, tested VM restore and credits](docs/windows-endpoint-backup-salvanza.md)
 - [Project roadmap and priorities](docs/roadmap.md)
@@ -64,7 +64,7 @@ This is a living operational environment. The architecture document distinguishe
 
 ## Storage availability pilot — December 2026
 
-An experimental event-driven storage readiness framework is being evaluated in the lab. Provider-side availability notifications trigger selective, non-destructive connection recovery on consumers. NFS recovery has been tested on Linux and Proxmox; iSCSI recovery from a missing session and workload startup integration remain pending. The pilot does not control running workloads or replace native HA. Source publication and licensing are under review.
+An experimental event-driven storage readiness framework is being evaluated in the lab. Provider-side availability notifications trigger selective, non-destructive connection recovery on consumers. NFS recovery has been tested on Linux and Proxmox; selective iSCSI recovery from a missing session, standalone target support and automatic event processing have also been validated. Native Proxmox recovery may precede the worker; coexistence was observed without disruption to existing sessions. Workload startup integration and full cold-start validation remain pending. Native API integration is a separate research direction. The pilot does not control running workloads or replace native HA. Source publication and licensing are under review.
 
 ## Documentation roadmap
 
